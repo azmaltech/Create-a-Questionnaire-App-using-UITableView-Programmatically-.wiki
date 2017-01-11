@@ -1,7 +1,4 @@
 
-// swift: create a Questionnaire apps using uitableview programmatically (part 1)
-
-
 import UIKit
 
 @UIApplicationMain
