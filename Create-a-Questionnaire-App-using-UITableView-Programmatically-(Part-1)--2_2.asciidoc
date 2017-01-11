@@ -2,12 +2,19 @@
 // 18.50 minute
 import UIKit
 
-//firstRun
+struct Question {
+  var questionString: String?
+  var answers: [String]!
+  var selectedAnswerIndex: Int?
+}
+
 class QuestonController: UITableViewController{
 // Remove "Main" text in Main interface of Deployment Info
   
  let cellId = "cellId"
   let headerId = "headerId"
+  
+  var question = Question(questionString: "What is your favorite type of food", answers: ["Sandwiches","Pizza","Seafood","Unagi"], selectedAnswerIndex: nil)
   
   override func viewDidLoad() {
     super.viewDidLoad()
@@ -26,20 +33,32 @@ class QuestonController: UITableViewController{
     }
   
   override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-    return 5
+    if let count2 = question.answers?.count{
+      return count2
+    }
+    return 0
   }
   
   override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
     
-    return tableView.dequeueReusableCell(withIdentifier: cellId, for: indexPath)
+    let cell = tableView.dequeueReusableCell(withIdentifier: cellId, for: indexPath) as! AnswerCell
+    cell.nameLabel.text = question.answers[indexPath.row]
+    return cell
   }
   
   override func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-    return  tableView.dequeueReusableHeaderFooterView(withIdentifier: headerId)
+   let header = tableView.dequeueReusableHeaderFooterView(withIdentifier: headerId)
+    as! QuestionHeader
+    header.titleLabel.text = question.questionString
+    return header
   }
   
   override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+    
+    question.selectedAnswerIndex = indexPath.row
+    
     let controller = resultsController()
+    controller.question = question
     navigationController?.pushViewController(controller, animated: true)
     
   }
@@ -47,6 +66,16 @@ class QuestonController: UITableViewController{
 }
 
 class resultsController: UIViewController {
+  
+  var question: Question? {
+    didSet{
+      
+      let name = ["Michael", "Jenifer", "Perri", "Justin", "Rachel", "Wood"]
+      let result = name[question!.selectedAnswerIndex!]
+      resultsLabel.text = "Congratulation, you're a total \(result)!"
+      print(question?.selectedAnswerIndex)
+    }
+  }
   
   let resultsLabel: UILabel = {
     let label = UILabel()
